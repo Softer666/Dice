@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#176b87">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Kości saCOOLa">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <title>Kości saCOOLa HEJ</title>
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="icon" href="public/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/public/icon.svg">
+    <link rel="stylesheet" href="/public/styles.css">
+  </head>
+  <body>
+    <main class="app">
+      <section id="setup" class="setup">
+        <form id="setupForm" class="setup-form">
+          <div class="brand">
+            <div class="brand-mark" aria-hidden="true">
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+            <div>
+              <p>DICE GAME</p>
+              <h1>by SofteR Studio</h1>
+            </div>
+          </div>
+
+          <div class="setup-row">
+            <label>Ilość graczy</label>
+            <input id="playerCount" type="hidden" value="3">
+            <div id="playerCountButtons" class="player-count-buttons" aria-label="Ilość graczy"></div>
+          </div>
+
+          <div id="playerFields" class="player-fields"></div>
+
+          <button id="startGameButton" type="button" class="start-button">Start</button>
+          <button id="continueGameButton" type="button" class="continue-button" hidden>Kontynuuj zapisaną grę</button>
+          <p id="setupErrorText" class="setup-error" role="alert"></p>
+          <p id="savedGameText" class="saved-game-text"></p>
+        </form>
+      </section>
+
+      <section id="game" class="game" hidden>
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Kolejka <span id="roundText">1</span></p>
+            <h1 id="playerText">Gracz</h1>
+          </div>
+          <div class="actions">
+            <button id="newGameButton" type="button" class="secondary">Nowa gra</button>
+            <button id="rollButton" type="button">Rzut</button>
+          </div>
+        </header>
+
+        <section class="dice-panel">
+          <div id="dice" class="dice"></div>
+          <div class="dice-panel-footer">
+            <p id="turnText" class="turn-text">Rzut 0 / 3</p>
+            <form id="manualRollForm" class="manual-roll-form">
+              <div class="manual-dice" aria-label="Wynik z fizycznych kostek">
+                <input class="manual-die" type="number" min="1" max="6" inputmode="numeric" aria-label="Kostka 1" required>
+                <input class="manual-die" type="number" min="1" max="6" inputmode="numeric" aria-label="Kostka 2" required>
+                <input class="manual-die" type="number" min="1" max="6" inputmode="numeric" aria-label="Kostka 3" required>
+                <input class="manual-die" type="number" min="1" max="6" inputmode="numeric" aria-label="Kostka 4" required>
+                <input class="manual-die" type="number" min="1" max="6" inputmode="numeric" aria-label="Kostka 5" required>
+              </div>
+              <div class="manual-roll-kind" aria-label="Typ rzutu">
+                <label>
+                  <input type="radio" name="manualRollNumber" value="1" checked>
+                  <span>Pierwszy rzut</span>
+                </label>
+                <label>
+                  <input type="radio" name="manualRollNumber" value="3">
+                  <span>Ostatni rzut</span>
+                </label>
+              </div>
+              <button id="manualRollButton" type="submit" class="secondary">Wpisz rzut</button>
+            </form>
+          </div>
+        </section>
+
+        <section class="content">
+          <div class="score-panel">
+            <div class="panel-head">
+              <h2>Plansza punktacji</h2>
+              <p id="hintText">Rzuć kostkami, potem wybierz pole aktywnego gracza.</p>
+            </div>
+            <div id="scoreboard" class="scoreboard"></div>
+          </div>
+
+          <div class="ranking-panel">
+            <h2>Ranking</h2>
+            <div id="ranking" class="ranking"></div>
+            <button id="saveRoundButton" type="button" class="save-round">Zapisz rundę</button>
+
+            <div class="history-head">
+              <h2>Historia rund</h2>
+              <button id="clearHistoryButton" type="button" class="link-button">Wyczyść</button>
+            </div>
+            <div id="roundHistory" class="round-history"></div>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <div id="turtleCelebration" class="turtle-celebration" hidden>
+      <div class="confetti" aria-hidden="true"></div>
+      <section class="turtle-dialog" role="dialog" aria-modal="true" aria-labelledby="turtleCelebrationTitle">
+        <div class="turtle-dice" aria-hidden="true">
+          <span>1</span>
+          <span>1</span>
+          <span>1</span>
+          <span>1</span>
+          <span>4</span>
+        </div>
+        <h2 id="turtleCelebrationTitle">Gratulacje!</h2>
+        <p>Wyrzuciłeś żółwia.</p>
+        <button id="closeTurtleCelebration" type="button">Dalej</button>
+      </section>
+    </div>
+
+    <script type="module" src="/public/app.js"></script>
+  </body>
+</html>

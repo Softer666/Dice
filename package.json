@@ -1,0 +1,23 @@
+{
+  "name": "kosci-sacoola",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "build:mobile": "npm run build && node scripts/prepare-mobile.mjs",
+    "cap:sync": "npm run build:mobile && npx cap sync android",
+    "cap:open": "npx cap open android",
+    "start": "npm run build && node server.mjs",
+    "test": "npm run build && node --test dist/test/*.test.js"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^8.4.0",
+    "@types/node": "^25.6.2",
+    "typescript": "^5.9.3"
+  },
+  "dependencies": {
+    "@capacitor/android": "^8.4.0",
+    "@capacitor/core": "^8.4.0"
+  }
+}

@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Kości saCOOLa</string>
+    <string name="title_activity_main">Kości saCOOLa</string>
+    <string name="package_name">pl.sacoola.kosci</string>
+    <string name="custom_url_scheme">pl.sacoola.kosci</string>
+</resources>
