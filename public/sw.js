@@ -2,13 +2,13 @@ const CACHE_NAME = "kosci-sacoola-pwa-v8";
 
 const STATIC_ASSETS = [
   "/",
+  "/index.html",
+  "/styles.css",
+  "/app.js",
+  "/icon.svg",
+  "/icon-192.png",
+  "/icon-512.png",
   "/manifest.webmanifest",
-  "/public/index.html",
-  "/public/styles.css",
-  "/public/app.js",
-  "/public/icon.svg",
-  "/public/icon-192.png",
-  "/public/icon-512.png",
   "/dist/src/index.js",
   "/dist/src/categories.js",
   "/dist/src/dice.js",
@@ -34,42 +34,41 @@ self.addEventListener("activate", (event) => {
 });
 
 self.addEventListener("fetch", (event) => {
-  if (event.request.method !== "GET") {
-    return;
-  }
+  if (event.request.method !== "GET") return;
 
-  if (new URL(event.request.url).origin !== self.location.origin) {
-    return;
-  }
+  if (new URL(event.request.url).origin !== self.location.origin) return;
 
-  event.respondWith((() => {
+  event.respondWith((async () => {
     const requestUrl = new URL(event.request.url);
-    const networkFirst = requestUrl.pathname === "/" || requestUrl.pathname.endsWith(".js") || requestUrl.pathname.endsWith(".css") || requestUrl.pathname.endsWith(".html");
+    const networkFirst =
+      requestUrl.pathname === "/" ||
+      requestUrl.pathname.endsWith(".js") ||
+      requestUrl.pathname.endsWith(".css") ||
+      requestUrl.pathname.endsWith(".html");
 
     if (networkFirst) {
-      return fetch(event.request)
-        .then((response) => {
-          const clone = response.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
-          return response;
-        })
-        .catch(() => caches.match(event.request).then((cached) => cached ?? caches.match("/public/index.html")));
-    }
-
-    return caches.match(event.request).then((cached) => {
-      if (cached) {
-        return cached;
-      }
-
-      return fetch(event.request).then((response) => {
-        if (!response || response.status !== 200 || response.type !== "basic") {
-          return response;
-        }
-
+      try {
+        const response = await fetch(event.request);
         const clone = response.clone();
         caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
         return response;
-      }).catch(() => caches.match("/public/index.html"));
-    });
+      } catch {
+        return caches.match(event.request) ?? caches.match("/index.html");
+      }
+    }
+
+    const cached = await caches.match(event.request);
+    if (cached) return cached;
+
+    try {
+      const response = await fetch(event.request);
+      if (!response || response.status !== 200 || response.type !== "basic") return response;
+
+      const clone = response.clone();
+      caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
+      return response;
+    } catch {
+      return caches.match("/index.html");
+    }
   })());
 });
